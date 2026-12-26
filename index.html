@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a cut</title>
+<meta name="claude:search" content="A barbershop booking request page. Clients pick a service, day and time, then copy or text the request. Green and white design.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12231f;--mute:#51655f;--line:#c5d3ce;--green:#0f4c3f;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a17;--card:#162621;--ink:#e8f1ee;--mute:#9db2ab;--line:#2e443d;--green:#7fd1b5;--on:#08201a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a17;--card:#162621;--ink:#e8f1ee;--mute:#9db2ab;--line:#2e443d;--green:#7fd1b5;--on:#08201a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:2rem 1.1rem}
+h1{font-size:clamp(2.6rem,12vw,4.2rem);line-height:.95;margin:0 0 .5rem;overflow-wrap:anywhere;font-weight:800}
+p{color:var(--mute);margin:.3rem 0}
+fieldset{border:0;padding:0;margin:1.6rem 0;min-width:0}
+legend{font-weight:800;font-size:1.25rem;margin-bottom:.6rem}
+.list{display:grid;gap:.5rem}.times{grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr))}
+label.opt{position:relative;display:flex;justify-content:space-between;gap:1rem;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:.7rem .8rem;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt:has(:checked){background:var(--green);border-color:var(--green);color:var(--on)}
+.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+input[type=date],input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:.7rem;margin-bottom:.6rem}
+button,a.btn{display:block;width:100%;text-align:center;font:600 1.05rem Inter,system-ui,sans-serif;background:var(--green);color:var(--on);border:0;border-radius:6px;padding:.9rem;cursor:pointer;text-decoration:none;margin-top:.6rem}
+#out[hidden]{display:none}
+.cal{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:.5rem}
+.head{display:flex;justify-content:space-between;align-items:center}
+.cal button{margin:0;padding:.55rem 0;background:none;color:var(--ink);font-size:1rem}
+.head button{width:3rem;font-size:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal button[aria-pressed=true]{background:var(--green);color:var(--on)}
+.cal button:disabled{opacity:.3;cursor:default}
+:root:root:root{--bg:#0b0b0d;--card:#17171a;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--green:#f4f4f5;--on:#0b0b0d;color-scheme:dark}
+body,button,a.btn,:root button{font-family:Inter,system-ui,sans-serif}
+main{padding-top:0}
+main>header{margin:0 -1.1rem 2.5rem;padding:3.5rem 1.4rem 2.5rem;background:#17171a;border-bottom:1px solid #2a2a30;color:#fff}
+header p{color:#a1a1aa}
+header h1{letter-spacing:-.04em;font-weight:800}
+legend{font-size:1.1rem;letter-spacing:-.01em}
+label.opt,input[type=text],input[type=tel]{border-width:1px;border-radius:12px;padding:1rem}
+.cal{border-width:1px;border-radius:16px}
+.cal button[aria-pressed=true]{border-radius:999px}
+.times label.opt{justify-content:center;gap:0;padding:.7rem .3rem}
+form>button,a.btn,#copy{border-radius:12px;padding:1.05rem}
+#out [hidden]{display:none}
+#party{position:fixed;inset:0;z-index:20;overflow:auto;background:#0b0b0d;color:#fff;display:grid;align-content:center;text-align:center;padding:2rem 1.4rem}
+#party[hidden]{display:none}#party p{color:#d4d4d8;font-size:1.2rem}#party .big{font-size:5rem;line-height:1}
+#party h2{font-size:clamp(3rem,15vw,5rem);line-height:1;margin:1rem 0}
+#party #when{color:#fff;font-weight:800;font-size:1.4rem;white-space:pre-line;border:1px solid #2a2a30;border-radius:16px;padding:1.2rem}
+#party button{background:#fff;color:#0b0b0d;border-radius:12px}
+#party i{position:fixed;top:-20px;width:10px;height:16px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#party i{display:none}}
+</style></head><body><main><header>
+<img src="https://firebasestorage.googleapis.com/v0/b/dot-routed-user-data/o/GAHfPxPcVRTLm3L0enaSvXQYwY22%2FProfileImages%2Fthumb%40512_1f35aaaf-8bdb-48cf-a3e3-fbc23568108d.jpeg?alt=media&token=eEiygb1h9QDCSEEJi523p" alt="Julian Rangel" onerror="this.remove()" style="width:96px;height:96px;border-radius:50%;object-fit:cover">
+<h1 id="shop"></h1>
+<p>Julian Rangel</p>
+<p id="info"></p></header>
+<form id="f">
+<fieldset><legend>Choose a service</legend><div class="list" id="services"></div></fieldset>
+<fieldset><legend>Pick a day</legend><input type="hidden" id="date">
+<div class="cal"><div class="head"><button type="button" id="prev" aria-label="Previous month">‹</button><strong id="month" aria-live="polite"></strong><button type="button" id="next" aria-label="Next month">›</button></div><div class="grid" id="grid"></div></div></fieldset>
+<fieldset><legend>Preferred time</legend><div class="list times" id="times"></div><p id="closed"></p></fieldset>
+<fieldset><legend>Your details</legend>
+<input type="text" id="name" placeholder="Name" aria-label="Name" required>
+<input type="tel" id="phone" placeholder="Phone number" aria-label="Phone number" required></fieldset>
+<button>Create booking request</button>
+</form>
+<section id="out" hidden aria-live="polite">
+<p><strong id="status"></strong></p>
+<p id="help">Your request didn’t go through online. Text this message to <strong id="num"></strong>:</p>
+<textarea id="msg" rows="6" readonly aria-label="Booking message"></textarea>
+<a class="btn" id="sms">Open in text messages</a>
+<button type="button" id="copy">Copy message</button>
+</section>
+</main>
+<div id="party" hidden role="status"><div class="big">🎉</div><h2>Request sent!</h2><p>Get ready for a fresh cut 💈</p><p id="when"></p><p>j.r.blendzzzz will confirm your time.</p><button type="button" id="again">Done</button></div>
+<script>
+// EDIT THESE
+const SHOP={name:"j.r.blendzzzz",phone:"(312) 619-8936",address:"Garfield Ridge / Archer Heights",hoursText:"Monday–Friday, 12–9pm. Weekends after-hours only",
+openDays:[1,2,3,4,5],open:12,close:21,
+services:[["Haircut","$20"],["Haircut with design","$20"],["Haircut with beard","$25"],["After-hours haircut (after 9pm or on weekends)","$30"]]};
+const $=id=>document.getElementById(id);
+$("shop").textContent=SHOP.name;
+$("info").textContent=SHOP.address;
+$("num").textContent=SHOP.phone;
+const opt=(box,group,value,extra)=>{const l=document.createElement("label");l.className="opt";l.innerHTML=`<input type="radio" name="${group}" required><span></span><span></span>`;l.children[0].value=value;l.children[1].textContent=value;l.children[2].textContent=extra;$(box).append(l)};
+SHOP.services.forEach(s=>opt("services","service",s[0],s[1]));
+const label=h=>(h%12||12)+":00 "+(h<12?"am":"pm");
+for(let h=SHOP.open;h<24;h++)opt("times","time",label(h),"");
+const now=new Date(),iso=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("date").min=iso;
+// BLOCKED TIMES: "year-month-day":[hours on a 24-hour clock]
+// Example: "2027-01-05":[14], "2027-01-08":[10,11]
+const blocked={
+};
+function refresh(){const v=$("date").value,d=new Date(v+"T00:00");
+const day=d.getDay(),wknd=!!v&&(day===0||day===6);
+const taken=blocked[v]||[];let free=0;const late=!!document.querySelector("[name=service]:checked")?.value.startsWith("After-hours");
+document.querySelectorAll("[name=time]").forEach((r,i)=>{const h=SHOP.open+i;const hide=wknd?!(late&&(day===6?[20,21]:[17,18,19,20]).includes(h)):(h>=SHOP.close)!==late;r.parentNode.style.display=hide?"none":"";r.disabled=hide||taken.includes(h)||(v===iso&&h<=new Date().getHours());r.parentNode.style.opacity=r.disabled?.35:1;r.parentNode.style.textDecoration=r.disabled?"line-through":"";if(r.disabled)r.checked=false;else free++});
+const why=wknd&&!late?"Weekends are after-hours only. Choose the after-hours haircut.":v&&!free?"No times left that day.":"";
+$("date").setCustomValidity(why);$("closed").textContent=why}
+let view=new Date(now.getFullYear(),now.getMonth(),1);
+function calendar(){const y=view.getFullYear(),m=view.getMonth(),g=$("grid");g.textContent="";
+$("month").textContent=view.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+$("prev").disabled=y===now.getFullYear()&&m===now.getMonth();
+["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(n=>{const c=document.createElement("span");c.textContent=n;g.append(c)});
+for(let i=0;i<view.getDay();i++)g.append(document.createElement("span"));
+for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const v=y+"-"+String(m+1).padStart(2,"0")+"-"+String(n).padStart(2,"0"),b=document.createElement("button");
+b.type="button";b.textContent=n;b.disabled=v<iso;b.setAttribute("aria-pressed",$("date").value===v);
+b.onclick=()=>{$("date").value=v;calendar();refresh();$("out").hidden=true};g.append(b)}}
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);calendar()};
+$("next").onclick=()=>{view.setMonth(view.getMonth()+1);calendar()};
+calendar();
+$("services").onchange=refresh;refresh();
+$("date").onchange=()=>{refresh();$("out").hidden=true};
+const API="https://script.google.com/macros/s/AKfycbzzSdvJPGNkaNt4_K0PinPqxnKjuP7EGDlO3IRgZHRzdKR_ySBLSJLYrT4nnzH0FNL-/exec";
+async function load(){if(!API)return;try{const t=await(await fetch(API)).json();Object.keys(blocked).forEach(k=>delete blocked[k]);Object.assign(blocked,t);refresh()}catch(e){}}
+load();
+let sending=false,res={},day,hour;
+$("f").onsubmit=async e=>{e.preventDefault();if(!$("date").value||$("closed").textContent){if(!$("date").value)$("closed").textContent="Pick a day on the calendar.";$("closed").scrollIntoView({block:"center"});return}const d=new FormData(e.target);
+const m=`Hi, I’d like to book at ${SHOP.name}.\nService: ${d.get("service")}\nDay: ${new Date($("date").value+"T00:00").toDateString()}\nTime: ${d.get("time")}\nName: ${$("name").value}\nPhone: ${$("phone").value}`;
+$("msg").value=m;$("sms").href="sms:"+SHOP.phone.replace(/[^+\d]/g,"")+"?&body="+encodeURIComponent(m);
+if(API){if(sending)return;sending=true;
+day=$("date").value,hour=SHOP.open+[...document.querySelectorAll("[name=time]")].findIndex(r=>r.checked);
+res={};try{res=await(await fetch(API,{method:"POST",body:JSON.stringify({date:day,hour,name:$("name").value,phone:$("phone").value,service:d.get("service")})})).json()}catch(e){}
+await load();sending=false;
+if(res.taken){$("closed").textContent="Someone just took that time. Pick another.";$("closed").scrollIntoView({block:"center"});return}
+}
+const sent=!!(API&&res.ok);$("status").textContent=sent?"Request sent":"";["help","msg","sms","copy"].forEach(i=>$(i).hidden=sent);
+if(sent){$("when").textContent=d.get("service")+"\n"+new Date(day+"T00:00").toDateString()+" at "+label(hour);
+$("party").querySelectorAll("i").forEach(x=>x.remove());
+for(let i=0;i<50;i++){const c=document.createElement("i");c.style.cssText="left:"+Math.random()*100+"%;animation-delay:"+Math.random()+"s;background:"+["#f43f5e","#facc15","#22c55e","#3b82f6","#fff"][i%5];$("party").append(c)}
+$("party").hidden=false;$("again").focus();$("f").reset();$("date").value="";calendar();refresh();return}
+$("out").hidden=false;$("out").scrollIntoView()};
+$("again").onclick=()=>{$("party").hidden=true;scrollTo(0,0)};
+$("f").oninput=()=>$("out").hidden=true;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").value);$("copy").textContent="Copied"}catch(e){$("msg").select();$("copy").textContent="Press and hold the message to copy"}};
+</script></body></html>
